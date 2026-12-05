@@ -11,6 +11,7 @@ from app.core.infrastructure.config.settings import settings
 from app.core.infrastructure.database.database import Base
 from app.features.auth.infrastructure.database.models import UserModel  # noqa: F401
 from app.features.projects.infrastructure.database.models import ProjectModel  # noqa: F401
+from app.features.rule.infrastructure.database.models import RuleModel  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

@@ -7,6 +7,7 @@ from app.core.presentation.api.handlers.errors import register_exception
 from collections.abc import AsyncIterator
 from app.features.auth.presentation.router import router as auth_router
 from app.features.projects.presentation.router import router as projects_router
+from app.features.rule.presentation.router import router as rules_router
 
 
 @asynccontextmanager
@@ -24,6 +25,7 @@ app = FastAPI(lifespan=lifespan)
 register_exception(app)
 app.include_router(auth_router, prefix="/api/v1",tags=["auth"])
 app.include_router(projects_router, prefix="/api/v1", tags=["projects"])
+app.include_router(rules_router, prefix="/api/v1", tags=["rules"])
 
 @app.get("/health")
 async def root() -> dict:
