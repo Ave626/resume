@@ -5,7 +5,8 @@ from app.core.infrastructure.redis.client import redis_client,close_redis
 from app.core.infrastructure.database.database import engine
 from app.core.presentation.api.handlers.errors import register_exception
 from collections.abc import AsyncIterator
-from app.features.auth.presentation.api.router import router as auth_router
+from app.features.auth.presentation.router import router as auth_router
+from app.features.projects.presentation.router import router as projects_router
 
 
 @asynccontextmanager
@@ -21,7 +22,8 @@ async def lifespan(app : FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(lifespan=lifespan)
 register_exception(app)
-app.include_router(auth_router, prefix="/api/v1", tags=["auth"])
+app.include_router(auth_router, prefix="/api/v1",tags=["auth"])
+app.include_router(projects_router, prefix="/api/v1", tags=["projects"])
 
 @app.get("/health")
 async def root() -> dict:
