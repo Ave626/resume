@@ -1,10 +1,10 @@
-from app.features.auth.application.interfaces.repositories.user_repository import UserRepository
+from app.features.auth.application.interfaces.user_repository import UserRepository
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.features.auth.domain.entities.user import User
+from app.features.auth.domain.user import User
 from app.features.auth.application.interfaces.unit_of_work import IAuthUnitOfWork
 from uuid import UUID
-from app.features.auth.infrastructure.database.mappers.user_mapper import UserMapper
-from app.features.auth.infrastructure.database.models.user_model import UserModel
+from app.features.auth.infrastructure.database.mappers import UserMapper
+from app.features.auth.infrastructure.database.models import UserModel
 from sqlalchemy import select
 
 class SqlAlchemyUserRepository(UserRepository):

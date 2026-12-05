@@ -1,4 +1,4 @@
-from app.features.auth.domain.entities.user import User, UserRole
+from app.features.auth.domain.user import User, UserRole
 
 __all__ = [
     "User",

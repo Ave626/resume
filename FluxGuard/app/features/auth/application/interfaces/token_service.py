@@ -1,6 +1,6 @@
 from abc import ABC,abstractmethod
 from uuid import UUID
-from app.features.auth.domain.entities.user import User,UserRole
+from app.features.auth.domain.user import User, UserRole
 from app.features.auth.application.dto.token_payload import TokenPayload
 
 class ITokenService(ABC):

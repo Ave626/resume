@@ -1,8 +1,6 @@
-from app.features.auth.application.interfaces.repositories.user_repository import (
-    UserRepository,
-)
-from app.features.auth.application.interfaces.services.otp_service import IOtpService
-from app.features.auth.application.interfaces.services.token_service import ITokenService
+from app.features.auth.application.interfaces.user_repository import UserRepository
+from app.features.auth.application.interfaces.otp_service import IOtpService
+from app.features.auth.application.interfaces.token_service import ITokenService
 from app.features.auth.application.interfaces.unit_of_work import IAuthUnitOfWork
 
 __all__ = [

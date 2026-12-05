@@ -1,5 +1,5 @@
-from app.features.auth.domain.entities.user import User,UserRole
-from app.features.auth.infrastructure.database.models.user_model import UserModel
+from app.features.auth.domain.user import User, UserRole
+from app.features.auth.infrastructure.database.models import UserModel
 
 class UserMapper:
     @staticmethod

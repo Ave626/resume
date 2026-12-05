@@ -1,7 +1,7 @@
 from typing import Self
 from app.core.infrastructure.database.unit_of_work import SqlAlchemyUnitOfWork
 from app.features.auth.application.interfaces import IAuthUnitOfWork
-from app.features.auth.infrastructure.database.repositories.user_repository import (
+from app.features.auth.infrastructure.database.repository import (
     SqlAlchemyUserRepository,
 )
 

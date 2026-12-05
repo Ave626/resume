@@ -5,10 +5,10 @@ from app.core.infrastructure.database.database import session_factory
 from app.features.auth.application.interfaces import IOtpService,ITokenService
 from app.features.auth.infrastructure.database.unit_of_work import SqlAlchemyAuthUnitOfWork
 from app.core.infrastructure.redis.client import redis_client
-from app.features.auth.infrastructure.redis import RedisOtpService
-from app.features.auth.infrastructure.security import JwtTokenService
+from app.features.auth.infrastructure.otp_service import RedisOtpService
+from app.features.auth.infrastructure.jwt_service import JwtTokenService
 from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
-from app.features.auth.domain.entities.user import User
+from app.features.auth.domain.user import User
 from app.core.application.exceptions import UnauthorizedError
 from app.core.domain.value_objects import UserId
 

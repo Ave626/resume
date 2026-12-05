@@ -1,5 +1,5 @@
 from fastapi import APIRouter,status,Depends
-from app.features.auth.presentation.api.dependencies import (
+from app.features.auth.presentation.dependencies import (
     get_current_user,
     get_opt_service,
     get_refresh_token_use_case,
@@ -9,7 +9,7 @@ from app.features.auth.presentation.api.dependencies import (
     get_verify_otp_use_case
 )
 from app.features.auth.application.use_cases import RefreshTokenCommand,RefreshTokenUseCase,RequestOtpUseCase,RequestOtpCommand,VerifyOtpUseCase,VerifyOtpCommand
-from app.features.auth.presentation.api.schemas import (
+from app.features.auth.presentation.schemas import (
     RefreshTokenRequest,
     RequestCode,
     SubmitCode,
@@ -17,7 +17,7 @@ from app.features.auth.presentation.api.schemas import (
     MeResponse,
     StatusMessageResponse
 )
-from app.features.auth.domain.entities.user import User
+from app.features.auth.domain.user import User
 
 router = APIRouter(prefix="/auth")
 

@@ -1,8 +1,6 @@
-from app.features.auth.infrastructure.database.mappers.user_mapper import (
-    UserMapper,
-)
-from app.features.auth.infrastructure.database.models.user_model import UserModel
-from app.features.auth.infrastructure.database.repositories.user_repository import (
+from app.features.auth.infrastructure.database.mappers import UserMapper
+from app.features.auth.infrastructure.database.models import UserModel
+from app.features.auth.infrastructure.database.repository import (
     SqlAlchemyUserRepository,
 )
 from app.features.auth.infrastructure.database.unit_of_work import (

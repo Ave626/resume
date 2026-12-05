@@ -1,6 +1,6 @@
 from abc import abstractmethod,ABC
 from uuid import UUID
-from app.features.auth.domain.entities.user import User
+from app.features.auth.domain.user import User
 
 class UserRepository(ABC):
     @abstractmethod

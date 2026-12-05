@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
-from app.features.auth.domain.entities.user import UserRole
+from app.features.auth.domain.user import UserRole
 
 
 class RequestCode(BaseModel):

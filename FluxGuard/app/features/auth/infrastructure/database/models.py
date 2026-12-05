@@ -2,7 +2,7 @@ from sqlalchemy import Integer,ForeignKey,Boolean,DateTime,String,Uuid
 from uuid import UUID
 from sqlalchemy.orm import Mapped,mapped_column
 from app.core.infrastructure.database.database import Base
-from app.features.auth.domain.entities.user import UserRole
+from app.features.auth.domain.user import UserRole
 from datetime import datetime,timezone
 
 class UserModel(Base):
