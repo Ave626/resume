@@ -30,9 +30,9 @@ class RefreshTokenUseCase:
                 raise ForbiddenError("User account is disabled.")
 
         access_token = self.token_service.create_access_token(
-            user.id.value, user.role
+            user.id, user.role
         )
-        refresh_token = self.token_service.create_refresh_token(user.id.value)
+        refresh_token = self.token_service.create_refresh_token(user.id)
         return AuthTokenPair(
             access_token=access_token, refresh_token=refresh_token
         )
