@@ -2,11 +2,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from uuid import uuid4
 from app.core.domain.value_objects import ProjectId, RuleId, UserId
+from app.features.projects.application import get_owned_project
 from app.features.rule.application.interfaces import IRuleCache, IRuleUnitOfWork
-from app.features.rule.application.use_cases._helpers import (
-    ensure_project_owner,
-    sync_project_rules_cache,
-)
+from app.features.rule.application.use_cases._helpers import sync_project_rules_cache
 from app.features.rule.domain import HttpMethod, Rule, RuleAction
 
 
@@ -44,7 +42,9 @@ class CreateRuleUseCase:
             updated_at=now,
         )
         async with self.uow:
-            await ensure_project_owner(self.uow, command.project_id, command.user_id)
+            await get_owned_project(
+                self.uow.projects, command.project_id, command.user_id
+            )
             await self.uow.rules.add(rule)
             await self.uow.commit()
             await sync_project_rules_cache(

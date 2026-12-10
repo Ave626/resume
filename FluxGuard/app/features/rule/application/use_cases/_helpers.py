@@ -1,22 +1,11 @@
 import logging
-from app.core.application.exceptions import ForbiddenError
 from app.core.domain.exceptions import EntityNotFoundError
 from app.core.domain.value_objects import ProjectId, RuleId, UserId
+from app.features.projects.application import get_owned_project
 from app.features.rule.application.interfaces import IRuleCache, IRuleUnitOfWork
 from app.features.rule.domain import Rule
 
 logger = logging.getLogger(__name__)
-
-
-async def ensure_project_owner(
-    uow: IRuleUnitOfWork, project_id: ProjectId, user_id: UserId
-) -> None:
-    """Verify project exists and belongs to the user."""
-    project = await uow.projects.get_by_id(project_id)
-    if project is None:
-        raise EntityNotFoundError("Project not found.")
-    if project.user_id != user_id:
-        raise ForbiddenError("You do not have access to this project.")
 
 
 async def get_owned_rule(
@@ -26,7 +15,7 @@ async def get_owned_rule(
     user_id: UserId,
 ) -> Rule:
     """Verify project ownership and return rule belonging to that project."""
-    await ensure_project_owner(uow, project_id, user_id)
+    await get_owned_project(uow.projects, project_id, user_id)
     rule = await uow.rules.get_by_id(rule_id)
     if rule is None or rule.project_id != project_id:
         raise EntityNotFoundError("Rule not found.")

@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from uuid import uuid4
 from app.core.domain.value_objects import ProjectId, UserId
 from app.features.projects.application.interfaces import IProjectUnitOfWork
-from app.features.projects.application.use_cases._helpers import generate_api_key
+from app.features.projects.application.services import generate_api_key
 from app.features.projects.domain import Project
 
 

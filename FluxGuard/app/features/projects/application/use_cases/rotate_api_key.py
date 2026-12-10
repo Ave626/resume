@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from app.core.domain.value_objects import ProjectId, UserId
 from app.features.projects.application.interfaces import IProjectUnitOfWork
-from app.features.projects.application.use_cases._helpers import (
+from app.features.projects.application.services import (
     generate_api_key,
     get_owned_project,
 )
@@ -21,7 +21,7 @@ class RotateApiKeyUseCase:
     async def execute(self, command: RotateApiKeyCommand) -> Project:
         async with self.uow:
             project = await get_owned_project(
-                self.uow, command.project_id, command.user_id
+                self.uow.projects, command.project_id, command.user_id
             )
             project.rotate_api_key(generate_api_key())
             await self.uow.projects.update(project)
