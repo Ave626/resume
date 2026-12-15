@@ -1,4 +1,4 @@
-.PHONY: help install dev run prod worker worker-dev migrate makemigrations downgrade
+.PHONY: help install dev run prod worker worker-dev migrate makemigrations downgrade test
 
 POETRY := poetry run
 
@@ -12,6 +12,7 @@ help:
 	@echo "  migrate         Apply Alembic migrations (upgrade head)"
 	@echo "  makemigrations  Create Alembic revision (usage: make makemigrations m=\"message\")"
 	@echo "  downgrade       Revert last Alembic migration"
+	@echo "  test            Run pytest test suite"
 
 install:
 	poetry install
@@ -41,3 +42,6 @@ endif
 
 downgrade:
 	$(POETRY) alembic downgrade -1
+
+test:
+	$(POETRY) pytest
