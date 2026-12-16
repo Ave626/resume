@@ -8,6 +8,8 @@ from app.core.presentation.exceptions import PresentationError
 from app.core.presentation.exceptions import PresentationError
 from fastapi.exceptions import RequestValidationError
 
+logger = logging.getLogger(__name__)
+
 EXCEPTION_STATUS_MAP: dict[type[Exception], int] = {
     EntityNotFoundError: status.HTTP_404_NOT_FOUND,
     InvalidValueObjectError: status.HTTP_422_UNPROCESSABLE_ENTITY,
