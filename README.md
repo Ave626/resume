@@ -1,34 +1,136 @@
-# Portfolio / Backend Engineering Projects
+# Python Backend Developer
 
-Репозиторий с основными бэкенд-проектами на Python (FastAPI, Clean Architecture / DDD, PostgreSQL, Redis, RabbitMQ).
-
----
-
-## Проекты
-
-### 1. [FluxGuard](./FluxGuard/README.md) *(в разработке)*
-Распределённый B2B WAF, Anti-Bot и Dynamic Rate Limiter в модели Forward-Auth / Sidecar (`Nginx auth_request` -> `FluxGuard`).
-
-- **Архитектура:** Dual-Path (`Fast Path <10ms` через Redis + Lua-скрипт GCRA, `Slow Path` через RabbitMQ / Taskiq + PostgreSQL) + Vertical Slice / Clean Architecture.
-- **Стек:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 (async) + `asyncpg`, Alembic, Redis 7, RabbitMQ (`aio-pika`, Taskiq), Resend API, Poetry.
-- **Реализовано:**
-  - `auth` — passwordless OTP (Redis + Resend), JWT (access/refresh), `/auth/me`.
-  - `projects` — управление проектами клиентов, генерация/ротация/маскировка API-ключей (`fg_live_...`).
-  - `rule` — правила фильтрации и rate-limit (`rate_limit`, `block`, `allow`) с синхронизацией в Redis.
-- **В работе / запланировано:** `inspection` (Fast Path + GCRA Lua), `telemetry` (`aio-pika` batch consumer), `incidents` (авто-бан IP), Prometheus `/metrics`, Docker/Compose.
+**Имя:** Захар Кусков  
+**Локация:** Омск  
+**Опыт разработки:** 1.5 года (проектный, стартап и командная разработка)  
+**Контакты:** `itped7@gmail.com` | Telegram: `@Hukiyy` | GitHub: `https://github.com/Ave626`  
+**Проекты:** [PROJECTS.md](./PROJECTS.md)
 
 ---
 
-### 2. [Education Platform API](./education_platform/README.md)
-Бэкенд-сервис платформы онлайн-обучения на FastAPI с разделением на 4 слоя (Clean Architecture + DDD).
+## Желаемая должность и условия
 
-- **Архитектура:** изолированный `domain`, `application` (Use Cases, порты), `infrastructure` (SQLAlchemy async, Redis, S3), `presentation` (FastAPI, Pydantic v2).
-- **Стек:** Python, FastAPI, SQLAlchemy 2 (async), Alembic, Redis, `aioboto3` (S3/MinIO), JWT, `pwdlib` (bcrypt), Docker Compose, pytest.
-- **Функциональность:** иерархия курсов (курсы, лекции, тесты, задачи на код), прогресс студентов, изолированный воркер проверки кода через Redis-очередь, многоуровневое кэширование с точечной инвалидацией, хранение медиа в S3, полиморфные комментарии и аналитика.
+- **Должность:** Python Backend Developer (Junior / стажировка / любая backend-разработка)
+- **Специализации:** Backend-разработчик, разработчик Python
+- **Тип занятости:** полная занятость, частичная занятость, стажировка, проектная работа
+- **Формат работы:** удалённо, гибрид (Омск)
 
 ---
 
-## Инженерный фокус
-- Асинхронный I/O-стек (`asyncpg`, `redis.asyncio`, `aio-pika`, `aioboto3`, `httpx`).
-- Явное разделение слоёв: доменная логика и инварианты изолированы от ORM и фреймворков.
-- Паттерны: Repository, Unit of Work, Dependency Injection, Forward-Auth, Rate Limiting (GCRA), Cache-Aside / Write-Through, Background Workers.
+## О себе
+
+Backend-разработчик (Python 3.12+, FastAPI). Проектирую асинхронные веб-сервисы и распределённые системы с акцентом на чистую архитектуру (Clean Architecture / DDD), производительность (Redis, Lua, батчевая обработка) и надёжную работу с очередями и БД.
+
+Отличаюсь высоким трудолюбием и вовлечённостью: привык много и усердно работать, быстро разбираться в незнакомом коде и доводить задачи до рабочего результата. Сейчас активно и срочно ищу работу в команде (полный день, стажировка или любая коммерческая бэкенд-разработка) - готов сразу приступить к задачам и вкладываться на максимум.
+
+---
+
+## Технический стек
+
+- **Язык и фреймворки:** Python 3.12+, FastAPI, Pydantic v2, Uvicorn
+- **Базы данных и ORM:** PostgreSQL 16, SQLAlchemy 2 (async), `asyncpg`, Alembic
+- **Кэш и брокеры сообщений:** Redis 7 (`redis.asyncio`, Lua-скрипты), RabbitMQ (`aio-pika`), Taskiq
+- **Хранилища и интеграции:** S3 / MinIO (`aioboto3`), REST API (`httpx`, Resend API), Nginx (`auth_request`)
+- **Архитектура и практики:** Clean Architecture, DDD, Vertical Slice, Repository, Unit of Work, Dependency Injection, Forward-Auth, Rate Limiting (GCRA)
+- **Инструменты и тестирование:** Docker, Docker Compose, Poetry, Git, pytest, Ruff, Makefile (базовый опыт: Kubernetes, Ansible, GitOps)
+- **AI-инструменты разработки:** Antigravity, агентный harness [as-skill](https://github.com/alexeyshishin/as-skill) (планирование, memory bank, код-ревью)
+
+---
+
+## Коммерческий опыт
+
+### Eva Plus (Стартап, образовательная платформа для школьников) - Backend Developer *(Сентябрь 2026, проект заморожен)*
+- Проектировал и разрабатывал серверную часть платформы на **FastAPI** (`backend/`, `docker-compose.yml`).
+- Отвечал за архитектуру API, проверку и тестирование бэкенд-функционала.
+- Участвовал во фронтенд-части проекта: верстал лендинг и интерфейсные страницы (`frontend/`).
+
+### Летняя лаборатория «Проектим» - Team Lead проекта «Голубь» *(Лето 2026)*
+[Репозиторий (GitVerse)](https://gitverse.ru/pmifi/golub_mobile)
+
+**О продукте:** кроссплатформенный мультимессенджер-агрегатор **Голубь** (`golub_mobile`), объединяющий аккаунты **Telegram** и **VK** в единой ленте и сквозных «связках» бесед на Android, iOS и Web.
+
+**Почему и зачем всё строилось через меня:**
+- **Архитектурное лидерство и единый контракт провайдеров:** спроектировал модульную структуру `Clean Architecture + Feature-First`, разделение слоёв и унифицированный интерфейс поверх разнородных протоколов (`Telegram` и `VK`), чтобы бизнес-логика и UI не зависели от конкретного мессенджера.
+- **Интеграция ядра и сложных зависимостей:** выстроил работу с нативной библиотекой **TDLib** (через FFI на мобильных и WASM в Web), **VK REST API / LongPoll / OAuth WebView**, локальной шифрованной БД (`Drift` / SQLite + `SQLCipher`), безопасным хранением токенов и сетевыми адаптерами (`SOCKS5`, `Xray`).
+- **Инфраструктура и серверная часть:** курировал разработку серверного компонента на **Go** (`server/`), релейных прокси для Web-версии и окружения развёртывания (`Docker`, `Docker Compose`, `Caddy`).
+- **Управление командой и доставкой:** декомпозировал сложные продуктовые фичи (объединение бесед, медиа-альбомы, голосовые и видеосообщения с offline-транскрипцией через `sherpa_onnx`, опросы, реакции, глобальный поиск), проводил код-ревью, снимал технические блокеры и отвечал за интеграцию всех модулей в единый релиз к защите.
+- **Результат:** рабочий кроссплатформенный продукт (Mobile, Web, Go-сервер, лендинг), **2-е место** по итогам Летней лаборатории «Проектим», **интерес со стороны инвестора** и личное звание **«Лучший разработчик летнего сезона лаборатории Проектим»** ([диплом](./certificates/08_proektim_best_developer_2026.jpg)).
+
+---
+
+## Командный и хакатон-опыт
+
+### ПМИФИ Infra (`pmifi/infra`) - Участник инфраструктурной команды кафедры *(Октябрь 2026 - настоящее время)*
+[Репозиторий (GitVerse)](https://gitverse.ru/pmifi/infra)
+
+Участие в создании единой системы деплоя проектов кафедры на выделенном сервере на базе `k3s` и GitOps (декларативное развёртывание всех сервисов напрямую из Git):
+- Разбирался и помогал настраивать GitOps-интеграцию (`ArgoCD` / `FluxCD`) и манифесты для платформенных и учебных сервисов.
+- Дорабатывал шаблоны и конфигурацию в **Ansible** для автоматизации настройки сервера и развёртывания.
+- Участвовал в настройке базового мониторинга и логирования (**VictoriaMetrics**, **VictoriaLogs**).
+
+### Меридиан - AI-хакатон от команды Digital Reporting Сбера *(Сентябрь 2026, 1-е место)*
+[Репозиторий (GitVerse)](https://gitverse.ru/alexandsh/ai-sber-classifier)
+
+Разработчик в команде (контекстный NLP-классификатор намерений для маршрутизации диалогов на 8 интентов):
+- Участвовал в разработке и доработке модели на базе `intfloat/multilingual-e5-base` (PyTorch, Transformers, Sentence Transformers), подготовке данных с дедупликацией и экспериментах по улучшению разделения пограничных классов.
+- Участвовал в настройке multi-task обучения, валидации (достигнуты `Macro-F1 = 0.940` и `Accuracy = 0.938` на валидации) и обвязке (Redis, Streamlit).
+- **Результат:** **1-е место** на хакатоне «AI-хакатон от команды Digital Reporting Сбера».
+
+---
+
+## Пет-проекты
+
+### FluxGuard - B2B WAF, Anti-Bot & Dynamic Rate Limiter
+[Подробнее о проекте](./FluxGuard/README.md) | [Обзор всех проектов](./PROJECTS.md)
+
+Сервис защиты веб-приложений и API в модели Forward-Auth / Sidecar (`Nginx auth_request` -> `FluxGuard` -> upstream-сервис).
+
+- Спроектировал Dual-Path архитектуру: синхронный **Fast Path** (`GET /api/v1/inspect` через Redis + Lua-скрипт GCRA без обращений к БД) и асинхронный **Slow Path** (публикация событий в RabbitMQ, батчевый консьюмер на `aio-pika` / Taskiq с записью в PostgreSQL).
+- Реализовал passwordless-аутентификацию по OTP-кодам (Redis с TTL + Taskiq-воркер + отправка через Resend API) и выпуск/обновление JWT-токенов.
+- Разработал модуль управления проектами клиентов с криптографической генерацией (`secrets`), ротацией и маскированием API-ключей (`fg_live_...`).
+- Реализовал конструктор правил фильтрации (`rate_limit`, `block`, `allow`) с доменной валидацией, составными индексами PostgreSQL и автоматической синхронизацией активных правил в Redis (с защитой от cache penetration).
+- Реализовал модули телеметрии (`/telemetry/stats`) и управления инцидентами (`/incidents`, авто-бан IP в Redis Blacklist), а также конфигурацию Nginx `auth_request` с корректным возвратом `429 Too Many Requests` (`Retry-After`, `X-RateLimit-Remaining`).
+- Покрыл доменную, прикладную и API-логику unit/integration-тестами (`pytest`) и проверил интеграцию в связке с `Education Platform API`.
+
+### Education Platform API - Платформа онлайн-обучения
+[Подробнее о проекте](./education_platform/README.md) | [Обзор всех проектов](./PROJECTS.md)
+
+Асинхронный бэкенд-сервис для образовательной платформы на FastAPI (Clean Architecture + DDD).
+
+- Разделил систему на изолированные слои (`domain`, `application`, `infrastructure`, `presentation`) с паттернами Repository и Unit of Work.
+- Реализовал иерархическую модель курсов (курсы, лекции, тесты, задачи на программирование), отслеживание прогресса, полиморфные комментарии и аналитику для авторов.
+- Настроил изолированный фоновый воркер для асинхронной проверки кода в Docker-контейнере через очередь Redis.
+- Внедрил многоуровневое кэширование каталога и структуры курсов в Redis с точечной инвалидацией при изменениях.
+- Подключил хранение медиафайлов в S3/MinIO (`aioboto3`), аутентификацию на JWT + `pwdlib` (bcrypt), Docker Compose и покрыл ключевую логику тестами (`pytest`).
+
+---
+
+## Образование и курсы
+
+- **ОмГТУ - Фундаментальная информатика и информационные технологии (ФИИТ)**, 2 курс, профиль «Изучение искусственного интеллекта»
+
+### Школа 21 (Сбер) - Направление «Разработка ПО» *(Студент)*
+- **Python-проекты (`AP1_Py`):** разработка приложений со слоистой архитектурой (`domain`, `datalayer/datasource`, `di`, `presentation/web`), командный проект (`AP1_Py_P01`), работа с DI и unit-тестированием.
+- **SQL-интенсив (`SQLB1–SQLB11`, PostgreSQL):** сложные аналитические запросы и DML, материализованные представления (`Snapshots`), B-Tree и составные индексы, OLAP, уровни изоляции транзакций, хранимые процедуры, функции и триггеры, командный проект (`Salesman Problem` - решение задачи коммивояжёра на рекурсивных CTE).
+- **Системная база (`C`):** `s21_matrix` - реализация библиотеки матричной алгебры с ручным управлением памятью и покрытием тестами.
+
+- **Английский язык:** B1 (чтение технической документации)
+
+### Профильные курсы (Stepik)
+[Профиль Stepik](https://stepik.org/users/355891381/profile) | [Папка с сертификатами](./certificates/)
+
+- **Python Backend: FastAPI, SQLAlchemy, RabbitMQ, Kafka, NATS** - сертификат с отличием (100%) ([сертификат](./certificates/03_python_backend_fastapi_sqlalchemy_rmq_kafka_nats.png))
+- **FastAPI для профессионалов: Онлайн-школа на чистой архитектуре** - сертификат с отличием (100%) ([сертификат](./certificates/04_fastapi_professionals_clean_arch.png))
+- **Продвинутый FastAPI для продолжающих** - сертификат с отличием (100%) ([сертификат](./certificates/02_fastapi_advanced.png))
+- **FastAPI для начинающих** - сертификат с отличием (100%) ([сертификат](./certificates/01_fastapi_beginners.png))
+- **Интерактивный тренажер по SQL** ([сертификат](./certificates/05_interactive_sql_trainer.png))
+- **Добрый, добрый Python ООП - обучающий курс от Сергея Балакирева** - сертификат с отличием (94%) ([сертификат](./certificates/07_kind_python_oop_balakirev.png))
+- **Добрый, добрый Python с Сергеем Балакиревым** - сертификат с отличием (100%) ([сертификат](./certificates/06_kind_python_balakirev.png))
+- **Инди-курс программирования на Python** - сертификат с отличием (91%)
+
+### Олимпиады по математике
+[Папка с дипломами](./olympiads/)
+
+- **1 место (команда ОмГТУ)** - II тур Всероссийской студенческой олимпиады по математике, Самара (2026) ([диплом](./olympiads/03_all_russian_math_olympiad_1st_place_team.pdf))
+- **1 место** - Региональная студенческая олимпиада по математике среди вузов г. Омска (Май 2026) ([диплом](./olympiads/02_omsk_regional_math_olympiad_1st_place.png))
+- **3 место** - Межвузовская студенческая олимпиада ОмГУ по математике, среди 1 курса с углублённой математической подготовкой (Апрель 2026) ([диплом](./olympiads/01_omsu_math_olympiad_3rd_place.png))
