@@ -31,6 +31,15 @@
 
 ---
 
+## 3. [Голубь (`golub_mobile`)](https://gitverse.ru/pmifi/golub_mobile)
+Кроссплатформенный мультимессенджер-агрегатор (Android, iOS, Web), объединяющий аккаунты **Telegram** и **VK** в единой ленте и сквозных «связках» бесед (Team Lead, Летняя лаборатория «Проектим»).
+
+- **Архитектура:** `Clean Architecture + Feature-First`, единый контракт провайдеров поверх разнородных протоколов (`Telegram` и `VK`).
+- **Стек и интеграции:** **TDLib** (FFI на мобильных, WASM в Web), **VK REST API / LongPoll / OAuth WebView**, локальная шифрованная БД (`Drift` / SQLite + `SQLCipher`), `sherpa_onnx` (offline-транскрипция), сетевые адаптеры (`SOCKS5`, `Xray`), серверная часть на **Go** (`server/`), `Docker`, `Docker Compose`, `Caddy`.
+- **Результат:** рабочий продукт (Mobile, Web, Go-сервер, лендинг), **2-е место** на защите, интерес со стороны инвестора и диплом **«Лучший разработчик летнего сезона лаборатории Проектим»** ([диплом](./certificates/08_proektim_best_developer_2026.jpg)).
+
+---
+
 ## Инженерный фокус
 - Асинхронный I/O-стек (`asyncpg`, `redis.asyncio`, `aio-pika`, `aioboto3`, `httpx`).
 - Явное разделение слоёв: доменная логика и инварианты изолированы от ORM и фреймворков.
