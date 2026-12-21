@@ -40,6 +40,21 @@
 
 ---
 
+## 4. [Nocturne](./Nocturne/README.md) *(в разработке)*
+Event-driven микросервисная система обработки заказов, кошельков, уведомлений, аналитики и трекинга доставки на базе **FastStream** и **FastAPI**. Архитектурные решения фиксируются в [docs/adr](./Nocturne/docs/adr/README.md).
+
+- **Архитектура:** 6 автономных сервисов (`gateway`, `pricing`, `billing`, `notifier`, `analytics`, `telemetry`) в слоях DDD / Hexagonal (`domain`, `application`, `infrastructure`, `presentation`), общие Pydantic v2 контракты в `shared/contracts/`.
+- **Стек:** Python 3.12+, FastStream 0.7.x (`rabbit`, `nats`, `redis`, `kafka`, `mqtt`, `cli`), FastAPI, Pydantic v2, PostgreSQL 16, SQLAlchemy 2 (async), Alembic, RabbitMQ 3.13, NATS JetStream, Redis 7, Apache Kafka (KRaft), Mosquitto (MQTT), Mailpit (`aiosmtplib`), `structlog`, `prometheus-client`, Poetry, Docker Compose, pytest.
+- **Роли брокеров:**
+  - `pricing` (**NATS + JetStream**) - Request-Reply RPC для расчёта цены и атомарного резерва остатков, durable stream для возврата резерва (Saga).
+  - `billing` (**RabbitMQ**) - надёжная очередь списаний (`AckPolicy.REJECT_ON_ERROR`, `DLX`/`DLQ`, `processed_events` для идемпотентности, `SELECT ... FOR UPDATE`).
+  - `notifier` (**Redis Pub/Sub + Streams**) - live-уведомления в браузер (SSE) и реальный SMTP через `Mailpit`.
+  - `analytics` (**Apache Kafka**) - партиционированный по `order_id` журнал событий с батчевой записью (`batch=True`) в PostgreSQL.
+  - `telemetry` (**MQTT / Mosquitto**) - приём и валидация этапов доставки (`orders/+/tracking`).
+- **Текущий прогресс:** настроена инфраструктура (`docker-compose.yml` с PostgreSQL 16 и RabbitMQ 3.13 Management), контракты событий (`EventEnvelope`, `PaymentRequested`, `PaymentSucceeded`, `PaymentFailed`), рабочий подписчик `billing` с `AckPolicy.REJECT_ON_ERROR` и `DLX`/`DLQ`, доменный слой `billing` (`Wallet` с инвариантами и доменными исключениями).
+
+---
+
 ## Инженерный фокус
 - Асинхронный I/O-стек (`asyncpg`, `redis.asyncio`, `aio-pika`, `aioboto3`, `httpx`).
 - Явное разделение слоёв: доменная логика и инварианты изолированы от ORM и фреймворков.
