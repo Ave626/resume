@@ -1,7 +1,6 @@
 # Python Backend Developer
 
 **Имя:** Захар Кусков  
-**Возраст:** 18 лет  
 **Локация:** Омск  
 **Опыт разработки:** 1.5 года (проектный, стартап и командная разработка)  
 **Контакты:** `itped7@gmail.com` | Telegram: `@Hukiyy` | GitHub: `https://github.com/Ave626`  
