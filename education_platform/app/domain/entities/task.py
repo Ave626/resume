@@ -1,6 +1,6 @@
+import re
 from dataclasses import dataclass, field
 from enum import StrEnum
-import re
 from uuid import UUID, uuid4
 
 from app.domain.entities.task_attempt import TaskAttempt, TaskAttemptStatus
@@ -46,13 +46,16 @@ class Task:
         if self.reward_points < 1:
             raise InvalidTaskError("Task reward_points must be positive.")
 
-        if self.check_type is TaskCheckType.EXACT_MATCH:
-            if not self.expected_answer or not self.expected_answer.strip():
-                raise InvalidTaskError("Exact-match task must define expected_answer.")
+        if self.check_type is TaskCheckType.EXACT_MATCH and (
+            not self.expected_answer or not self.expected_answer.strip()
+        ):
+            raise InvalidTaskError("Exact-match task must define expected_answer.")
 
-        if self.check_type is TaskCheckType.ANY_OF:
-            if len(self.normalized_accepted_answers()) == 0:
-                raise InvalidTaskError("Any-of task must define accepted_answers.")
+        if (
+            self.check_type is TaskCheckType.ANY_OF
+            and len(self.normalized_accepted_answers()) == 0
+        ):
+            raise InvalidTaskError("Any-of task must define accepted_answers.")
 
         if self.check_type is TaskCheckType.REGEX:
             if not self.answer_pattern or not self.answer_pattern.strip():

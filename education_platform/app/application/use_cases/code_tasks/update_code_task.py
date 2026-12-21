@@ -5,8 +5,7 @@ from app.application.exceptions import CodeTaskAlreadyUsedError, CodeTaskNotFoun
 from app.application.interfaces.content_cache import ContentCache
 from app.application.interfaces.unit_of_work import UnitOfWork
 from app.application.services.course_access_service import CourseAccessService
-from app.domain.entities.code_task import CodeTask
-from app.domain.entities.code_task import CodeTaskLanguage
+from app.domain.entities.code_task import CodeTask, CodeTaskLanguage
 from app.domain.entities.user import User
 from app.domain.exceptions import InvalidCodeTaskError
 

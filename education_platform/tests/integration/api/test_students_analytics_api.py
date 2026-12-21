@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 from unittest.mock import AsyncMock
 from uuid import uuid4
+
 import pytest
 
 from app.infrastructure.database.models import CodeSubmissionModel

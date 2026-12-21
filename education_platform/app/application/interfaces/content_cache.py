@@ -7,6 +7,7 @@ from app.application.dto.course_catalog import (
 )
 from app.application.dto.course_structure import CourseStructureDTO
 
+
 class ContentCache(ABC):
     @abstractmethod
     async def get_catalog(

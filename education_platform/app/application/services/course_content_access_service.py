@@ -67,7 +67,4 @@ class CourseContentAccessService:
         if actor.can_manage_platform():
             return True
 
-        if course.is_owned_by(actor.id):
-            return True
-
-        return False
+        return bool(course.is_owned_by(actor.id))

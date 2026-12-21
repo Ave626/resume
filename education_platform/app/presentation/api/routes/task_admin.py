@@ -1,10 +1,14 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, status, Response
+from fastapi import APIRouter, Depends, Response, status
 
 from app.application.use_cases.code_tasks.create_code_task import (
     CreateCodeTaskCommand,
     CreateCodeTaskUseCase,
+)
+from app.application.use_cases.code_tasks.delete_code_task import (
+    DeleteCodeTaskCommand,
+    DeleteCodeTaskUseCase,
 )
 from app.application.use_cases.code_tasks.update_code_task import (
     UpdateCodeTaskCommand,
@@ -14,6 +18,10 @@ from app.application.use_cases.tasks.create_task import (
     CreateTaskCommand,
     CreateTaskUseCase,
 )
+from app.application.use_cases.tasks.delete_task import (
+    DeleteTaskCommand,
+    DeleteTaskUseCase,
+)
 from app.application.use_cases.tasks.update_task import (
     UpdateTaskCommand,
     UpdateTaskUseCase,
@@ -22,21 +30,13 @@ from app.application.use_cases.test_cases.create_test_case import (
     CreateTestCaseCommand,
     CreateTestCaseUseCase,
 )
-from app.application.use_cases.test_cases.update_test_case import (
-    UpdateTestCaseCommand,
-    UpdateTestCaseUseCase,
-)
-from app.application.use_cases.code_tasks.delete_code_task import (
-    DeleteCodeTaskCommand,
-    DeleteCodeTaskUseCase,
-)
 from app.application.use_cases.test_cases.delete_test_case import (
     DeleteTestCaseCommand,
     DeleteTestCaseUseCase,
 )
-from app.application.use_cases.tasks.delete_task import (
-    DeleteTaskCommand,
-    DeleteTaskUseCase,
+from app.application.use_cases.test_cases.update_test_case import (
+    UpdateTestCaseCommand,
+    UpdateTestCaseUseCase,
 )
 from app.domain.entities.user import User
 from app.presentation.api.dependencies import (
@@ -44,12 +44,12 @@ from app.presentation.api.dependencies import (
     get_create_task_use_case,
     get_create_test_case_use_case,
     get_current_author_or_admin,
+    get_delete_code_task_use_case,
+    get_delete_task_use_case,
+    get_delete_test_case_use_case,
     get_update_code_task_use_case,
     get_update_task_use_case,
     get_update_test_case_use_case,
-    get_delete_code_task_use_case,
-    get_delete_test_case_use_case,
-    get_delete_task_use_case,
 )
 from app.presentation.api.schemas import (
     CodeTaskResponse,

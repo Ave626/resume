@@ -2,31 +2,6 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, status
 
-from app.application.use_cases.question_attempt.get_question_attempt_result import (
-    GetQuestionAttemptResultCommand,
-    GetQuestionAttemptResultUseCase,
-)
-from app.application.use_cases.question_attempt.start_question_attempt import (
-    StartQuestionAttemptCommand,
-    StartQuestionAttemptUseCase,
-)
-from app.application.use_cases.question_attempt.submit_question_answer import (
-    SubmitQuestionAnswerCommand,
-    SubmitQuestionAnswerUseCase,
-)
-from app.domain.entities.user import User
-from app.presentation.api.dependencies import (
-    get_current_user,
-    get_get_question_attempt_result_use_case,
-    get_start_question_attempt_use_case,
-    get_submit_question_answer_use_case,
-)
-from app.presentation.api.schemas import (
-    ErrorResponse,
-    QuestionAttemptResultResponse,
-    StartQuestionAttemptResponse,
-    SubmitQuestionAnswerRequest,
-)
 from app.application.use_cases.code_submissions.get_code_submission import (
     GetCodeSubmissionCommand,
     GetCodeSubmissionUseCase,
@@ -39,19 +14,40 @@ from app.application.use_cases.code_submissions.submit_code_submission import (
     SubmitCodeSubmissionCommand,
     SubmitCodeSubmissionUseCase,
 )
+from app.application.use_cases.question_attempt.get_question_attempt_result import (
+    GetQuestionAttemptResultCommand,
+    GetQuestionAttemptResultUseCase,
+)
+from app.application.use_cases.question_attempt.start_question_attempt import (
+    StartQuestionAttemptCommand,
+    StartQuestionAttemptUseCase,
+)
+from app.application.use_cases.question_attempt.submit_question_answer import (
+    SubmitQuestionAnswerCommand,
+    SubmitQuestionAnswerUseCase,
+)
 from app.application.use_cases.task_attempts.submit_task_answer import (
     SubmitTaskAnswerCommand,
     SubmitTaskAnswerUseCase,
 )
+from app.domain.entities.user import User
 from app.presentation.api.dependencies import (
+    get_current_user,
     get_get_code_submission_use_case,
+    get_get_question_attempt_result_use_case,
     get_list_code_submissions_use_case,
+    get_start_question_attempt_use_case,
     get_submit_code_submission_use_case,
+    get_submit_question_answer_use_case,
     get_submit_task_answer_use_case,
 )
 from app.presentation.api.schemas import (
     CodeSubmissionResponse,
+    ErrorResponse,
+    QuestionAttemptResultResponse,
+    StartQuestionAttemptResponse,
     SubmitCodeSubmissionRequest,
+    SubmitQuestionAnswerRequest,
     SubmitTaskAnswerRequest,
     TaskAttemptResponse,
 )

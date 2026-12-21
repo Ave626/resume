@@ -1,4 +1,5 @@
 from uuid import UUID
+
 from app.domain.entities.code_task import CodeTask, CodeTaskLanguage
 from app.infrastructure.database.models.code_task_model import CodeTaskModel
 

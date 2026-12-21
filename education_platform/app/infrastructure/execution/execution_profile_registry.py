@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+
 from app.domain.entities.code_task import CodeTaskLanguage
 from app.infrastructure.execution.submission_bundle_builder import (
     SubmissionBundleBuilder,

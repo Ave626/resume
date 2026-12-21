@@ -1,12 +1,14 @@
 from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.application.interfaces.repositories.test_case_repository import (
     TestCaseRepository,
 )
 from app.domain.entities.test_case import TestCase
-from app.infrastructure.database.models.test_case_model import TestCaseModel
 from app.infrastructure.database.mappers.test_case_mapper import TestCaseMapper
+from app.infrastructure.database.models.test_case_model import TestCaseModel
 
 
 class SqlAlchemyTestCaseRepository(TestCaseRepository):

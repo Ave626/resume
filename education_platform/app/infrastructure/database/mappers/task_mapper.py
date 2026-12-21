@@ -1,4 +1,5 @@
 from uuid import UUID
+
 from app.domain.entities.task import Task, TaskCheckType
 from app.infrastructure.database.models.task_model import TaskModel
 

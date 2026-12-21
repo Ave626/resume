@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+
 from app.domain.entities.task import Task
 from app.domain.entities.task_attempt import TaskAttemptStatus
 

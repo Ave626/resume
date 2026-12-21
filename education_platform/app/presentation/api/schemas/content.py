@@ -2,9 +2,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
-from app.domain.entities.question import QuestionType
-
 from app.domain.entities.course import CourseDifficulty, CourseStatus
+from app.domain.entities.question import QuestionType
 
 
 class CourseBaseResponse(BaseModel):

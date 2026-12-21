@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from app.domain.entities.execution_result import ExecutionResult, ExecutionStatus
 from app.domain.exceptions import InvalidCodeSubmissionError

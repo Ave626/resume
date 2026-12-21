@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from uuid import UUID
-from app.domain.entities.course import CourseStatus, CourseDifficulty
+
+from app.domain.entities.course import CourseDifficulty, CourseStatus
 
 
 @dataclass(slots=True)

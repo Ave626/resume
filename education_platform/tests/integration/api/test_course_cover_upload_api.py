@@ -1,7 +1,9 @@
-import pytest
 from uuid import uuid4
-from app.application.interfaces.services.file_storage import FileStorage
+
+import pytest
+
 import app.presentation.api.dependencies as api_dependencies
+from app.application.interfaces.services.file_storage import FileStorage
 
 
 class FakeFileStorage(FileStorage):

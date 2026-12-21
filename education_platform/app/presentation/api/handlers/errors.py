@@ -4,15 +4,19 @@ from fastapi.responses import JSONResponse
 from app.application.exceptions import (
     AnswerOptionNotFoundError,
     ApplicationError,
+    CodeSubmissionNotFoundError,
+    CodeTaskNotFoundError,
+    CommentNotFoundError,
     CourseNotFoundError,
     CoursePublicationNotReadyError,
+    InvalidCourseCoverFileError,
     LectureNotFoundError,
     ModuleNotFoundError,
     QuestionAttemptNotFoundError,
     QuestionNotFoundError,
     SectionNotFoundError,
-    InvalidCourseCoverFileError,
-    CommentNotFoundError,
+    TaskNotFoundError,
+    TestCaseNotFoundError,
 )
 from app.application.exceptions import (
     PermissionDeniedError as ApplicationPermissionDeniedError,
@@ -28,12 +32,6 @@ from app.presentation.exceptions import (
 )
 from app.presentation.exceptions import (
     PermissionDeniedError as PresentationPermissionDeniedError,
-)
-from app.application.exceptions import (
-    CodeSubmissionNotFoundError,
-    CodeTaskNotFoundError,
-    TaskNotFoundError,
-    TestCaseNotFoundError,
 )
 
 

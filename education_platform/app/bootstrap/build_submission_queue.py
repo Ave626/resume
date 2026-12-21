@@ -1,11 +1,11 @@
+import asyncio
 from functools import lru_cache
+
 from redis.asyncio import Redis
+
 from app.application.interfaces.submissiion_queue import SubmissionQueue
 from app.infrastructure.config.settings import get_settings
 from app.infrastructure.queues.redis_submission_queues import RedisSubmissionQueue
-
-
-import asyncio
 
 _redis_clients: dict[asyncio.AbstractEventLoop, Redis] = {}
 

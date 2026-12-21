@@ -336,7 +336,6 @@ async def test_cannot_delete_answer_option_when_question_becomes_invalid(
         json={"text": "Yes", "position": 1, "is_correct": True},
     )
     assert opt1_res.status_code == 201
-    opt1_id = opt1_res.json()["id"]
 
     opt2_res = await client.post(
         f"/api/admin/questions/{question_id}/answer-options",

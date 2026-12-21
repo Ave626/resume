@@ -1,7 +1,19 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Security, Query
+from fastapi import APIRouter, Depends, Query
 
+from app.application.use_cases.code_tasks.get_code_task import (
+    GetCodeTaskQuery,
+    GetCodeTaskUseCase,
+)
+from app.application.use_cases.course_reviews.get_course_reviews import (
+    GetCourseReviewsQuery,
+    GetCourseReviewsUseCase,
+)
+from app.application.use_cases.course_reviews.upsert_course_review import (
+    UpsertCourseReviewCommand,
+    UpsertCourseReviewUseCase,
+)
 from app.application.use_cases.courses.get_course import (
     GetCourseQuery,
     GetCourseUseCase,
@@ -18,60 +30,38 @@ from app.application.use_cases.lectures.get_lecture import (
     GetLectureQuery,
     GetLectureUseCase,
 )
-from app.domain.entities.course import CourseDifficulty
-from app.presentation.api.dependencies import (
-    get_get_course_structure_use_case,
-    get_get_course_use_case,
-    get_get_courses_use_case,
-    get_get_lecture_use_case,
-    get_current_user_or_none,
-)
-from app.presentation.api.schemas import (
-    CourseListItemResponse,
-    CourseResponse,
-    CourseStructureResponse,
-    ErrorResponse,
-    LectureResponse,
-)
-from app.presentation.api.schemas import (
-    CourseCatalogCardResponse,
-    CourseCatalogItemResponse,
-    CourseStructureResponse,
-    ErrorResponse,
-    LectureResponse,
-)
 from app.application.use_cases.questions.get_question import (
     GetQuestionQuery,
     GetQuestionUseCase,
 )
 from app.application.use_cases.tasks.get_task import GetTaskQuery, GetTaskUseCase
-from app.application.use_cases.code_tasks.get_code_task import (
-    GetCodeTaskQuery,
-    GetCodeTaskUseCase,
-)
+from app.domain.entities.course import CourseDifficulty
+from app.domain.entities.user import User
 from app.presentation.api.dependencies import (
+    get_current_user,
+    get_current_user_or_none,
     get_get_code_task_use_case,
+    get_get_course_reviews_use_case,
+    get_get_course_structure_use_case,
+    get_get_course_use_case,
+    get_get_courses_use_case,
+    get_get_lecture_use_case,
     get_get_question_use_case,
     get_get_task_use_case,
-    get_current_user,
-    get_get_course_reviews_use_case,
     get_upsert_course_review_use_case,
 )
 from app.presentation.api.schemas import (
     CodeTaskDetailsResponse,
+    CourseCatalogCardResponse,
+    CourseCatalogItemResponse,
+    CourseReviewResponse,
+    CourseStructureResponse,
+    ErrorResponse,
+    LectureResponse,
     QuestionDetailsResponse,
     TaskDetailsResponse,
+    UpsertCourseReviewRequest,
 )
-from app.application.use_cases.course_reviews.get_course_reviews import (
-    GetCourseReviewsQuery,
-    GetCourseReviewsUseCase,
-)
-from app.application.use_cases.course_reviews.upsert_course_review import (
-    UpsertCourseReviewCommand,
-    UpsertCourseReviewUseCase,
-)
-from app.presentation.api.schemas import CourseReviewResponse, UpsertCourseReviewRequest
-from app.domain.entities.user import User
 
 router = APIRouter(tags=["Content"])
 

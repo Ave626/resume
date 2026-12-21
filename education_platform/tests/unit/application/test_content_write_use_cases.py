@@ -4,12 +4,16 @@ import pytest
 
 from app.application.exceptions import (
     CourseNotFoundError,
+    CoursePublicationNotReadyError,
     LectureNotFoundError,
     ModuleNotFoundError,
     SectionNotFoundError,
-    CoursePublicationNotReadyError,
 )
 from app.application.interfaces.unit_of_work import UnitOfWork
+from app.application.use_cases.courses.archive_course import (
+    ArchiveCourseCommand,
+    ArchiveCourseUseCase,
+)
 from app.application.use_cases.courses.create_course import (
     CreateCourseCommand,
     CreateCourseUseCase,
@@ -17,6 +21,10 @@ from app.application.use_cases.courses.create_course import (
 from app.application.use_cases.courses.delete_course import (
     DeleteCourseCommand,
     DeleteCourseUseCase,
+)
+from app.application.use_cases.courses.publish_course import (
+    PublishCourseCommand,
+    PublishCourseUseCase,
 )
 from app.application.use_cases.courses.update_course import (
     UpdateCourseCommand,
@@ -57,14 +65,6 @@ from app.application.use_cases.sections.delete_section import (
 from app.application.use_cases.sections.update_section import (
     UpdateSectionCommand,
     UpdateSectionUseCase,
-)
-from app.application.use_cases.courses.archive_course import (
-    ArchiveCourseCommand,
-    ArchiveCourseUseCase,
-)
-from app.application.use_cases.courses.publish_course import (
-    PublishCourseCommand,
-    PublishCourseUseCase,
 )
 from app.domain.entities.course import Course, CourseStatus
 from app.domain.entities.lecture import Lecture

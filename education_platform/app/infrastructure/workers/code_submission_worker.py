@@ -1,11 +1,11 @@
 import logging
+
+from app.application.exceptions import RetryableExecutionError
 from app.application.interfaces.submissiion_queue import SubmissionQueue
 from app.application.use_cases.code_submissions.process_code_submission import (
     ProcessCodeSubmissionCommand,
     ProcessCodeSubmissionUseCase,
 )
-
-from app.application.exceptions import RetryableExecutionError
 
 logger = logging.getLogger(__name__)
 

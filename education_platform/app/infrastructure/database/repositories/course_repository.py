@@ -68,7 +68,7 @@ class SqlAlchemyCourseRepository(CourseRepository):
         *,
         search: str = "",
         difficulty: CourseDifficulty | None = None,
-    ) -> "list[Course]":
+    ) -> list[Course]:
         stmt = (
             select(CourseModel)
             .options(selectinload(CourseModel.modules))

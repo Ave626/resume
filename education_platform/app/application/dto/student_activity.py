@@ -1,8 +1,10 @@
-from dataclasses import dataclass,field
-from uuid import UUID
-from app.domain.entities.student_activity import StudentActivityType
-from typing import Any
+from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from app.domain.entities.student_activity import StudentActivityType
+
 
 @dataclass(slots=True)
 class StudentActivityDTO:

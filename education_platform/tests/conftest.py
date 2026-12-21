@@ -1,3 +1,4 @@
+import contextlib
 import os
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
@@ -8,10 +9,12 @@ from uuid import uuid4
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+from redis.exceptions import RedisError
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 import app.presentation.api.dependencies as api_dependencies
+from app.bootstrap.build_submission_queue import get_redis_client
 from app.infrastructure.database.models import (
     AnswerOptionModel,
     Base,
@@ -32,7 +35,6 @@ from app.infrastructure.database.models import (
     TestCaseModel,
     UserModel,
 )
-from app.bootstrap.build_submission_queue import get_redis_client
 from app.infrastructure.security.password_hasher import PwdlibPasswordHasher
 from app.main import create_app
 
@@ -105,13 +107,11 @@ async def clear_database(session_factory) -> None:
         ]:
             await session.execute(delete(model))
         await session.commit()
-    try:
+    with contextlib.suppress(RedisError):
         redis_client = get_redis_client()
         keys = [k async for k in redis_client.scan_iter("content:*")]
         if keys:
             await redis_client.delete(*keys)
-    except Exception:
-        pass
 
 
 @pytest_asyncio.fixture

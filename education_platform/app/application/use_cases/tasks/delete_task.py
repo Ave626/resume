@@ -2,14 +2,12 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from app.application.exceptions import (
-    SectionNotFoundError,
     TaskAlreadyUsedError,
     TaskNotFoundError,
 )
 from app.application.interfaces.content_cache import ContentCache
 from app.application.interfaces.unit_of_work import UnitOfWork
 from app.application.services.course_access_service import CourseAccessService
-from app.domain.entities.task import Task
 from app.domain.entities.user import User
 
 

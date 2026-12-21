@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from uuid import UUID
+
 from app.application.dto.course_publication import CoursePublicationReadinessDTO
 from app.application.interfaces.unit_of_work import UnitOfWork
 from app.application.services.course_access_service import CourseAccessService

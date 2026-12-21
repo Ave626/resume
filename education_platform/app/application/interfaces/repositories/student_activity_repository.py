@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from uuid import UUID
 
-from app.domain.entities.student_activity import StudentActivity,StudentActivityType
+from app.domain.entities.student_activity import StudentActivity, StudentActivityType
 
 
 class StudentActivityRepository(ABC):

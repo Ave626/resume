@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 import jwt
@@ -20,7 +20,7 @@ class JwtTokenService(TokenService):
         self.access_token_expire_minutes = settings.jwt.access_token_expire_minutes
 
     def create_access_token(self, user_id: UUID, role: str) -> str:
-        expires_at = datetime.now(timezone.utc) + timedelta(
+        expires_at = datetime.now(UTC) + timedelta(
             minutes=self.access_token_expire_minutes,
         )
         payload = {

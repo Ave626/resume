@@ -16,6 +16,9 @@ install:
 compose-up:
 	docker compose up -d
 
+compose-app:
+	docker compose --profile app up -d --build
+
 compose-down:
 	docker compose down
 

@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import dataclass
 from pathlib import Path
+
 from app.application.exceptions import RetryableExecutionError
 
 
@@ -76,7 +77,7 @@ class DockerRunner:
             raise RetryableExecutionError(
                 "Docker process could not be started."
             ) from exc
-        except asyncio.TimeoutError:
+        except TimeoutError:
             process.kill()
             await process.communicate()
             return DockerRunResult(

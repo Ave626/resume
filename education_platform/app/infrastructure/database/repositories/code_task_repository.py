@@ -1,6 +1,8 @@
 from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.application.interfaces.repositories.code_task_repository import (
     CodeTaskRepository,
 )

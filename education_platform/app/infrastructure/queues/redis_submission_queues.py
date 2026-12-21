@@ -1,5 +1,7 @@
 from uuid import UUID
+
 from redis.asyncio import Redis
+
 from app.application.interfaces.submissiion_queue import SubmissionQueue
 
 

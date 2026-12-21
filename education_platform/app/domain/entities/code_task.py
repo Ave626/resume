@@ -1,13 +1,14 @@
 from dataclasses import dataclass, field
 from enum import StrEnum
 from uuid import UUID, uuid4
+
+from app.domain.entities.code_submission import CodeSubmission
+from app.domain.entities.test_case import TestCase
 from app.domain.exceptions import (
     CodeSubmissionLimitExceededError,
     CodeTaskAlreadySolvedError,
     InvalidCodeTaskError,
 )
-from app.domain.entities.code_submission import CodeSubmission
-from app.domain.entities.test_case import TestCase
 
 
 class CodeTaskLanguage(StrEnum):

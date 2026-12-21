@@ -1,10 +1,11 @@
 from uuid import UUID
+
 from app.application.interfaces.code_execution_gateway import CodeExecutionGateway
 from app.domain.entities.code_submission import CodeSubmission
 from app.domain.entities.code_task import CodeTask
 from app.domain.entities.execution_result import ExecutionResult, ExecutionStatus
 from app.domain.entities.test_case import TestCase
-from app.infrastructure.execution.docker_runner import DockerRunResult, DockerRunner
+from app.infrastructure.execution.docker_runner import DockerRunner, DockerRunResult
 from app.infrastructure.execution.execution_profile_registry import (
     ExecutionProfileRegistry,
 )

@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from uuid import UUID
-from app.domain.exceptions import InvalidTestCaseError
 
 from app.domain.exceptions import InvalidTestCaseError
 
