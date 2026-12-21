@@ -5,6 +5,8 @@ import aio_pika
 import time
 from app.features.telemetry.domain.telemetry import TelemetryRecord
 from app.core.infrastructure.broker.rabbitmq import TELEMETRY_QUEUE_NAME
+from app.features.incidents.application import DetectIncidentsFromTelemetryUseCase
+from app.features.incidents.infrastructure import SqlAlchemyIncidentUnitOfWork
 from app.features.telemetry.infrastructure.database.unit_of_work import SqlAlchemyTelemetryUnitOfWork
 from uuid import uuid4,UUID
 from app.core.domain.value_objects import ProjectId
@@ -97,5 +99,14 @@ class TelemetryBatchConsumer:
             logger.warning("Failed to flush batch",exc_info=True)
             for message in batch:   
                 await message[0].nack(requeue=True)
+            return
+
+        try:
+            detector = DetectIncidentsFromTelemetryUseCase(
+                SqlAlchemyIncidentUnitOfWork(self.session_factory)
+            )
+            await detector.execute(records)
+        except Exception:
+            logger.warning("Failed to detect incidents from telemetry batch", exc_info=True)
 
         
