@@ -112,6 +112,19 @@ Backend-разработчик (Python 3.12+, FastAPI). Проектирую а�
 - Внедрил многоуровневое кэширование каталога и структуры курсов в Redis с точечной инвалидацией при изменениях.
 - Подключил хранение медиафайлов в S3/MinIO (`aioboto3`), аутентификацию на JWT + `pwdlib` (bcrypt), Docker Compose и покрыл ключевую логику тестами (`pytest`).
 
+### Nocturne - Event-driven микросервисная система заказов и кошельков *(в разработке)*
+[Подробнее о проекте](./Nocturne/README.md) | [ADR](./Nocturne/docs/adr/README.md) | [Обзор всех проектов](./PROJECTS.md)
+
+Компактная распределённая система обработки заказов, платежей, уведомлений, аналитики и трекинга доставки на **FastStream** и **FastAPI** (Clean Architecture / DDD). По мере разработки количество микросервисов увеличивается; полный актуальный список и схема взаимодействия описаны в [Nocturne/README.md](./Nocturne/README.md).
+
+- Спроектировал мультиброкерную архитектуру с разделением ролей брокеров (RabbitMQ, NATS JetStream, Redis Pub/Sub + Streams, Apache Kafka, MQTT).
+- **Реализован сервис `billing` (RabbitMQ + PostgreSQL `nocturne_billing`):**
+  - Идемпотентное списание (`processed_events` через `INSERT ... ON CONFLICT DO NOTHING RETURNING`) и защита от гонок (`SELECT ... FOR UPDATE`).
+  - Создание и пополнение кошельков (`TopUpWalletUseCase`), списание (`ChargeWalletUseCase`), публикация `PaymentSucceeded` / `PaymentFailed` через `Context("broker")` строго после `commit()`.
+  - Надёжность и DI: `AckPolicy.REJECT_ON_ERROR`, `billing.dlx` с отдельными `DLQ`, `ExceptionMiddleware` (`DuplicateEventError` -> `ACK`), `typing.Protocol`-порты и `Depends(..., cast=False)`.
+  - Автономная БД и миграции Alembic; **35 тестов** (`unit` для домена/use cases + `TestRabbitBroker` для хендлеров и middleware).
+- Веду журнал архитектурных решений (**ADR-0000 – ADR-0007**) в `Nocturne/docs/adr/`.
+
 ---
 
 ## Образование и курсы

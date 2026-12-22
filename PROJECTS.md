@@ -51,7 +51,7 @@ Event-driven микросервисная система обработки за
   - `notifier` (**Redis Pub/Sub + Streams**) - live-уведомления в браузер (SSE) и реальный SMTP через `Mailpit`.
   - `analytics` (**Apache Kafka**) - партиционированный по `order_id` журнал событий с батчевой записью (`batch=True`) в PostgreSQL.
   - `telemetry` (**MQTT / Mosquitto**) - приём и валидация этапов доставки (`orders/+/tracking`).
-- **Текущий прогресс:** настроена инфраструктура (`docker-compose.yml` с PostgreSQL 16 и RabbitMQ 3.13 Management), контракты событий (`EventEnvelope`, `PaymentRequested`, `PaymentSucceeded`, `PaymentFailed`), рабочий подписчик `billing` с `AckPolicy.REJECT_ON_ERROR` и `DLX`/`DLQ`, доменный слой `billing` (`Wallet` с инвариантами и доменными исключениями).
+- **Текущий прогресс:** полностью реализован и протестирован сервис `billing` (RabbitMQ + отдельная БД `nocturne_billing` + Alembic, `ChargeWalletUseCase`, `TopUpWalletUseCase`, `billing.dlx` + две `DLQ`, публикация `PaymentSucceeded` / `PaymentFailed` через `Context("broker")`, `ExceptionMiddleware`, 35 тестов `unit` + `TestRabbitBroker`), зафиксированы ADR-0000 – ADR-0007. Следующий этап — `pricing` (NATS + JetStream).
 
 ---
 
