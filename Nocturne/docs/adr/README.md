@@ -8,3 +8,5 @@
 | [0001](0001-multi-broker-architecture.md) | Мультиброкерная архитектура Nocturne | `accepted`, 2026-12-21 | — |
 | [0002](0002-service-autonomy-and-shared-contracts.md) | Автономность микросервисов и состав папки `shared/` | `accepted`, 2026-12-21 | — |
 | [0003](0003-rabbitmq-ack-policy-and-dlq.md) | Политика подтверждения `AckPolicy.REJECT_ON_ERROR` и явное объявление `DLX`/`DLQ` в `billing` | `accepted`, 2026-12-21 | — |
+| [0004](0004-use-typing-protocol-for-ports.md) | Использование `typing.Protocol` вместо `abc.ABC` для портов слоя `application` | `accepted`, 2026-12-22 | связан с ADR-0005 |
+| [0005](0005-faststream-di-cast-false-for-protocol.md) | Использование `cast=False` в `faststream.Depends` для `Protocol` и сервисных зависимостей | `accepted`, 2026-12-22 | дополняет ADR-0004 |
