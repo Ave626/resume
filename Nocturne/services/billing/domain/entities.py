@@ -32,6 +32,11 @@ class Wallet:
         if self.balance < amount:
             raise InsufficientFundsError("No money for payment")
         self.balance -= amount
+    
+    def top_up(self,amount : Decimal) -> None:
+        if amount <= 0 :
+            raise InvalidPaymentAmountError("Amount must be positive")
+        self.balance += amount
         
 
 @dataclass(slots=True)
@@ -49,7 +54,7 @@ class Payment:
 
     def _validate(self):
         if len(self.currency) != 3:
-            raise InvalidWalletError("Currency must be a 3-letter ISO code")
+            raise InvalidPaymentError("Currency must be a 3-letter ISO code")
         if self.amount <= 0:
             raise InvalidPaymentAmountError("No below zero amount")
         if self.status == PaymentStatus.FAILED and (not self.reason or not self.reason.strip()):
