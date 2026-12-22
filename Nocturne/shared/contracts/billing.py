@@ -18,3 +18,9 @@ class PaymentSucceeded(EventEnvelope):
 class PaymentFailed(EventEnvelope):
     order_id : UUID
     reason : str
+
+class WalletTopUpRequested(EventEnvelope):
+    user_id : UUID
+    amount : Decimal = Field(gt=0)
+    currency : str = "RUB"
+    
