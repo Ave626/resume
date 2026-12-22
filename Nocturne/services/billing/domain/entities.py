@@ -2,7 +2,7 @@ from enum import StrEnum
 from dataclasses import dataclass
 from uuid import UUID
 from decimal import Decimal
-from services.billing.domain.exceptions import InsufficientFundsError,InvalidPaymentAmountError,InvalidWalletError
+from services.billing.domain.exceptions import InsufficientFundsError,InvalidPaymentAmountError,InvalidWalletError,InvalidPaymentError
 
 class PaymentStatus(StrEnum):
     SUCCESS = "success"
@@ -32,4 +32,26 @@ class Wallet:
         if self.balance < amount:
             raise InsufficientFundsError("No money for payment")
         self.balance -= amount
+        
+
+@dataclass(slots=True)
+class Payment:
+    id : UUID
+    order_id : UUID
+    user_id : UUID
+    amount : Decimal
+    status : PaymentStatus
+    currency : str = "RUB"
+    reason : str | None = None
+
+    def __post_init__(self):
+        self._validate()
+
+    def _validate(self):
+        if len(self.currency) != 3:
+            raise InvalidWalletError("Currency must be a 3-letter ISO code")
+        if self.amount <= 0:
+            raise InvalidPaymentAmountError("No below zero amount")
+        if self.status == PaymentStatus.FAILED and (not self.reason or not self.reason.strip()):
+            raise InvalidPaymentError("Failed without reason")
         

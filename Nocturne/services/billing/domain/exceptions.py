@@ -9,3 +9,6 @@ class InsufficientFundsError(DomainError):
 
 class InvalidWalletError(DomainError):
     pass
+
+class InvalidPaymentError(DomainError):
+    pass
