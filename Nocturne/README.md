@@ -117,7 +117,7 @@ Nocturne/
 - [x] `shared/contracts/`: `EventEnvelope`, `PaymentRequested` (`amount > 0`), `PaymentSucceeded`, `PaymentFailed`
 - [x] `services/billing/main.py`: рабочий подписчик RabbitMQ (`billing.events` -> `billing.payment_requested`), `AckPolicy.REJECT_ON_ERROR`, `billing.dlx` + `billing.payment_requested.dlq`
 - [x] `services/billing/domain/`: `DomainError`, `InvalidPaymentAmountError`, `InsufficientFundsError`, `InvalidWalletError`, сущность `Wallet` с `_validate()`, `can_charge()`, `charge()`
-- [ ] `services/billing/`: сущность `Payment`, `application/` (`interfaces.py`, `use_cases.py`, `exceptions.py`), `infrastructure/db/` (PostgreSQL, `SELECT ... FOR UPDATE`, `processed_events`), публикация `PaymentSucceeded`/`PaymentFailed`, `ExceptionMiddleware`
+- [x] `services/billing/`: полностью готов — DDD-слои, БД `nocturne_billing` + Alembic, `ChargeWalletUseCase` + `TopUpWalletUseCase`, `billing.dlx` + обе `DLQ`, публикация `PaymentSucceeded` / `PaymentFailed` через `Context("broker")`, `ExceptionMiddleware`, 35 тестов (`unit` + `TestRabbitBroker`) — [подробнее](./services/billing/README.md)
 - [ ] `services/pricing/` (NATS Request-Reply + JetStream)
 - [ ] `services/gateway/` (FastAPI + Transactional Outbox + AsyncAPI + веб-UI)
 - [ ] `services/notifier/` (Redis Pub/Sub + Streams + SSE + Mailpit SMTP)
