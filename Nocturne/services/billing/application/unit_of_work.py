@@ -1,0 +1,13 @@
+from typing import Protocol,Self
+from services.billing.application.interfaces import PaymentRepository,WalletRepository,ProcessedEventRepository
+from types import TracebackType
+
+class UnitOfWork(Protocol):
+    wallets: WalletRepository
+    payments: PaymentRepository
+    processed_events: ProcessedEventRepository
+
+    async def __aenter__(self) -> Self: ...
+    async def __aexit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None) -> None: ...
+    async def commit(self) -> None: ...
+    async def rollback(self) -> None: ...
